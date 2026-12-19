@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>路好玩｜个人网页 · 简历与生活博客</title>
-<meta name="description" content="路好玩个人网页：医学影像与超声 AI 应用研发简历、项目经历、成果荣誉、合作网络、社会兼职与技能；另设生活博客视图。">
+<title>陆博士｜个人网页 · 简历与生活博客</title>
+<meta name="description" content="陆博士个人网页：医学影像与超声 AI 应用研发简历、项目经历、成果荣誉、合作网络、社会兼职与技能；另设生活博客视图。">
 <meta name="theme-color" content="#eaf3fb">
 <style>
 /* ============ 设计令牌 ============ */
@@ -61,6 +61,16 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 .facts strong{color:var(--ink);font-weight:600}
 .facts a{color:var(--accent)}
 
+/* ============ 首屏头像 ============ */
+.intro-main{display:flex;align-items:center;gap:clamp(16px,2.2vw,28px);min-width:0}
+.avatar{flex:0 0 auto;width:clamp(82px,9vw,116px);height:clamp(82px,9vw,116px);border-radius:50%;overflow:hidden;background:linear-gradient(135deg,#cfe6f7,#9ccbeb);border:3px solid #ffffff;box-shadow:0 12px 30px rgba(18,50,75,.16);display:flex;align-items:center;justify-content:center}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.avatar-fallback{font-size:clamp(32px,4vw,46px);font-weight:700;color:#2a7fb8;line-height:1}
+
+/* ============ 页脚下载按钮 ============ */
+.closing-actions>a.pdf-download{background:var(--accent);color:#fff;gap:10px}
+.closing-actions>a.pdf-download:hover{background:#1f6a9c;color:#fff}
+
 /* ============ 通用栏目 ============ */
 .section{margin:110px var(--margin);scroll-margin-top:84px}
 .section-heading{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:40px}
@@ -83,6 +93,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 .project-picker button:not([aria-selected=true]):hover{background:#bcd7ec}
 .picker-image{display:flex;height:60px;background:#e6f1fa;overflow:hidden;align-items:center;justify-content:center}
 .picker-image .ph-mini{font-size:12px;color:var(--muted);letter-spacing:.05em}
+.picker-image img{width:100%;height:100%;object-fit:contain;display:block;padding:5px;box-sizing:border-box}
 .picker-text{min-width:0}
 .picker-text strong,.picker-text small{display:block}
 /* 标题允许换行，靠加宽的左栏控制在两行内完整显示 */
@@ -102,6 +113,13 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 .cover-ph{width:100%;height:100%;min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:linear-gradient(135deg,#dfeefb,#c6ddf2);color:var(--muted);text-align:center;padding:24px}
 .cover-ph .ph-tag{font-size:13px;letter-spacing:.12em;text-transform:uppercase;opacity:.8}
 .cover-ph .ph-name{font-size:clamp(20px,2.4vw,30px);font-weight:700;color:var(--ink);letter-spacing:-.02em}
+.preview-stage{position:relative}
+.cover-img{display:block;max-width:100%;max-height:440px;width:auto;height:auto;object-fit:contain;margin:0 auto}
+.preview-stage .cover-img{max-height:440px}
+.cover-img.js-project-cover{cursor:zoom-in;border-radius:10px;transition:transform .2s ease,box-shadow .2s ease}
+.cover-img.js-project-cover:hover{transform:scale(1.015);box-shadow:0 12px 28px rgba(18,50,75,.20)}
+.preview-stage::after{content:"点击封面查看项目详情";position:absolute;right:14px;bottom:12px;font-size:12.5px;color:#2a6f9e;background:rgba(255,255,255,.9);border:1px solid #cfe3f5;padding:5px 12px;border-radius:999px;pointer-events:none;opacity:.96;box-shadow:0 4px 12px rgba(18,50,75,.10)}
+@media (max-width:720px){.preview-stage::after{right:10px;bottom:10px;font-size:11.5px;padding:4px 10px}}
 .stage-caption{display:flex;align-items:center;gap:24px;padding:18px 0;color:var(--muted);font-size:14px;line-height:1.5;flex-wrap:wrap}
 .project-summary{display:grid;grid-template-columns:1fr 1fr;gap:60px;padding:60px 0 20px}
 .project-summary h3{font-size:clamp(24px,2.2vw,32px);line-height:1.2;letter-spacing:-.035em;margin:0}
@@ -113,7 +131,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 .catalog-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:46px 18px;align-items:start}
 .project-card{grid-column:span 6;min-width:0;margin:0;padding:0;background:transparent;border:0;overflow:visible}
 .project-card[hidden]{display:none!important}
-.project-card>a{display:block;min-width:0;height:100%;color:var(--ink)}
+.project-card-static{display:block;min-width:0;height:100%;color:var(--ink)}
 .project-card .cover{position:relative;width:100%;height:clamp(180px,18vw,260px);background:var(--surface);overflow:hidden;display:flex;align-items:center;justify-content:center}
 .card-info{position:relative;padding:17px 26px 0 0;min-height:0}
 .card-info h3{color:var(--ink);font-size:clamp(19px,1.55vw,24px);line-height:1.3;letter-spacing:-.02em;font-weight:650;margin:0 0 9px}
@@ -123,8 +141,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 .card-role,.card-maturity{font-size:14px;margin-top:6px}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .tag{font-size:13px;color:var(--muted);border:1px solid #bcd7ec;padding:5px 10px}
-.card-arrow{position:absolute;right:0;top:17px;color:var(--accent);font-size:20px;line-height:1}
-.project-card>a:hover .card-info h3{color:var(--accent)}
+/* 更多项目卡片为静态展示：无跳转链接、无悬停变色、无跳转箭头 */
 
 /* ============ 经历 / 教育时间线 ============ */
 .timeline{list-style:none;margin:0;padding:0;display:grid;gap:8px}
@@ -253,6 +270,48 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
   html{scroll-behavior:auto}
   *{animation:none!important;transition:none!important}
 }
+
+/* ============ 项目详情弹层（PDF 项目信息表） ============ */
+.pm-overlay{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:clamp(12px,3vw,40px)}
+.pm-overlay[hidden]{display:none}
+.pm-backdrop{position:absolute;inset:0;background:rgba(13,38,61,.46);backdrop-filter:blur(3px)}
+.pm-dialog{position:relative;z-index:1;width:min(940px,100%);max-height:90vh;overflow-y:auto;background:#fff;border-radius:20px;box-shadow:0 30px 80px rgba(10,35,60,.35);animation:pmIn .22s ease}
+@keyframes pmIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+.pm-close{position:absolute;top:14px;right:14px;z-index:3;width:40px;height:40px;border-radius:50%;border:1px solid #d5e6f4;background:rgba(255,255,255,.94);color:#2a6f9e;font-size:22px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.pm-close:hover{background:#eaf4ff}
+.pm-hero{display:grid;grid-template-columns:240px 1fr;gap:26px;align-items:center;padding:30px 34px 24px;background:linear-gradient(135deg,#e8f3fc 0%,#f6fbff 100%);border-bottom:1px solid #dcebf7;border-radius:20px 20px 0 0}
+.pm-cover-wrap{background:#fff;border:1px solid #d5e6f4;border-radius:14px;padding:12px;display:flex;align-items:center;justify-content:center;min-height:150px;box-shadow:0 8px 22px rgba(18,50,75,.10)}
+.pm-cover{max-width:100%;max-height:190px;width:auto;height:auto;object-fit:contain;border-radius:8px}
+.pm-kicker{font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--accent);text-transform:uppercase;margin-bottom:8px}
+.pm-hero-text h2{margin:0;font-size:clamp(22px,2.6vw,30px);line-height:1.25;letter-spacing:-.02em;color:var(--ink)}
+.pm-body{padding:10px 34px 24px}
+.pm-table{width:100%;border-collapse:separate;border-spacing:0;margin-top:14px}
+.pm-table th{width:118px;text-align:left;vertical-align:top;background:#eef6ff;color:#1d5a92;font-weight:700;font-size:14.5px;padding:16px 16px;border-bottom:1px solid #dcebf7;white-space:nowrap}
+.pm-table td{padding:16px 18px;border-bottom:1px solid #e8f1f9;color:#243b53;font-size:15px;line-height:1.75;vertical-align:top}
+.pm-table tr:last-child th,.pm-table tr:last-child td{border-bottom:0}
+.pm-table p{margin:0 0 6px}
+.pm-sub{margin:8px 0 0;padding-left:1.15em}
+.pm-sub li{margin:5px 0}
+.pm-sub-h{font-weight:700;color:#164e7e;margin:12px 0 2px;font-size:14.5px}
+.pm-sub-h:first-child{margin-top:0}
+.pm-table ol{margin:0;padding-left:1.2em}
+.pm-table ol li{margin:6px 0}
+.pm-chips{display:flex;flex-wrap:wrap;gap:8px}
+.pm-chip{display:inline-block;background:#e8f2fc;color:#1d5a92;border:1px solid #cfe3f5;border-radius:999px;padding:4px 12px;font-size:13px;line-height:1.4}
+.pm-foot{padding:0 34px 30px;display:flex;justify-content:flex-end}
+.pm-btn{background:var(--accent);color:#fff;border:0;border-radius:999px;padding:11px 22px;font-size:15px;font-weight:700;cursor:pointer}
+.pm-btn:hover{background:#1f6a9c}
+body.pm-open{overflow:hidden}
+@media (max-width:720px){
+  .pm-hero{grid-template-columns:1fr;gap:16px;padding:24px 20px 18px}
+  .pm-cover-wrap{min-height:130px}
+  .pm-body{padding:6px 20px 18px}
+  .pm-foot{padding:0 20px 24px}
+  .pm-table th{display:block;width:auto;background:transparent;padding:14px 0 4px;color:var(--accent)}
+  .pm-table td{display:block;padding:0 0 14px}
+  .pm-table tr{display:block;border-bottom:1px solid #e8f1f9}
+}
+
 </style>
 </head>
 <body>
@@ -261,7 +320,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 <!-- ================= 顶部导航 ================= -->
 <header class="masthead">
   <a class="identity" href="#top" aria-label="返回顶部">
-    <span class="mark">路好玩</span>
+    <span class="mark">陆博士</span>
     <span>医学影像 · 超声 AI 应用研发</span>
   </a>
   <nav class="masthead-nav" aria-label="简历栏目">
@@ -290,14 +349,19 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 <div class="view" id="view-resume">
 
   <div class="intro" id="capabilities">
-    <h1>AI时代的计算机视觉从业者</h1>
+    <div class="intro-main">
+      <div class="avatar" id="avatar" title="陆博士">
+        <img src="images/avatar.png" alt="陆博士卡通头像" width="116" height="116">
+      </div>
+      <h1>AI时代的计算机视觉从业者</h1>
+    </div>
     <p>求职与合作意向：医学影像与超声 AI 应用研发 / 软件算法工程师 / 人工智能 / 计算机视觉 / 医疗影像……</p>
   </div>
   <div class="facts">
     <span><strong>联系邮箱</strong> <a href="mailto:751326570@qq.com">751326570@qq.com</a></span>
   </div>
 
-  <!-- ===== 一级：精选项目 ===== -->
+  <!-- ===== 一级：精选项目（顺序与名称以作品集 PDF 为准） ===== -->
   <div class="workspace section" id="work">
     <aside class="workspace-side" aria-label="选择项目">
       <div class="side-top">
@@ -306,28 +370,28 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
       </div>
       <div class="project-picker" role="tablist" aria-label="精选项目">
         <button type="button" role="tab" aria-selected="true" aria-controls="panel-a" id="tab-a" data-feature-project="a">
-          <span class="picker-image"><span class="ph-mini">项目 1</span></span>
-          <span class="picker-text"><strong>超声热成像 / 定量成像</strong><small>负责人 · 2021.10–2026.8</small></span>
+          <span class="picker-image"><img class="picker-cover" src="images/prj1.png" alt="高端彩色超声系统封面"></span>
+          <span class="picker-text"><strong>高端彩色超声系统</strong><small>技术参与 · 2024.6–2026.8</small></span>
           <span class="picker-arrow" aria-hidden="true">↗</span>
         </button>
         <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="panel-b" id="tab-b" data-feature-project="b">
-          <span class="picker-image"><span class="ph-mini">项目 2</span></span>
-          <span class="picker-text"><strong>高端彩超台式机开发</strong><small>技术参与 · 2024.6–2026.8</small></span>
+          <span class="picker-image"><img class="picker-cover" src="images/prj2.png" alt="热消融手术的超声智能热监控系统封面"></span>
+          <span class="picker-text"><strong>热消融手术的超声智能热监控系统</strong><small>负责人 · 2021.10–2026.8</small></span>
           <span class="picker-arrow" aria-hidden="true">↗</span>
         </button>
         <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="panel-c" id="tab-c" data-feature-project="c">
-          <span class="picker-image"><span class="ph-mini">项目 3</span></span>
-          <span class="picker-text"><strong>超声声衰减成像</strong><small>项目技术管理 · 2025.10–2026.1</small></span>
+          <span class="picker-image"><img class="picker-cover" src="images/prj3.png" alt="超声脂肪肝定量成像组学解决方案封面"></span>
+          <span class="picker-text"><strong>超声脂肪肝定量成像组学解决方案</strong><small>项目技术管理 · 2025.10–2026.1</small></span>
           <span class="picker-arrow" aria-hidden="true">↗</span>
         </button>
         <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="panel-d" id="tab-d" data-feature-project="d">
-          <span class="picker-image"><span class="ph-mini">项目 4</span></span>
-          <span class="picker-text"><strong>超声机器人乳腺活检系统</strong><small>申报与技术参与 · 2023.10–2024.8</small></span>
+          <span class="picker-image"><img class="picker-cover" src="images/prj4.png" alt="强旋转对流的定量可视化研究封面"></span>
+          <span class="picker-text"><strong>强旋转对流的定量可视化研究</strong><small>负责人 · 2014.6–2021.6</small></span>
           <span class="picker-arrow" aria-hidden="true">↗</span>
         </button>
         <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="panel-e" id="tab-e" data-feature-project="e">
-          <span class="picker-image"><span class="ph-mini">项目 5</span></span>
-          <span class="picker-text"><strong>强旋转对流的传热标度律研究和离心效应调控</strong><small>负责人 · 2014.6–2021.6</small></span>
+          <span class="picker-image"><img class="picker-cover" src="images/prj5.png" alt="高中物理智能实验测量计算平台封面"></span>
+          <span class="picker-text"><strong>高中物理智能实验测量计算平台</strong><small>技术负责人 · 2026.11–2026.12</small></span>
           <span class="picker-arrow" aria-hidden="true">↗</span>
         </button>
       </div>
@@ -335,45 +399,17 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
     </aside>
 
     <div class="workspace-main">
-      <!-- 面板 A -->
+      <!-- 面板 A：PDF 项目 1 · 高端彩色超声系统 -->
       <section class="project-panel" id="panel-a" role="tabpanel" aria-labelledby="tab-a" tabindex="0">
         <div class="project-heading">
           <div>
-            <h2>超声热成像 / 定量成像</h2>
-            <p>用于监控肿瘤消融手术的热分布与变性情况，实现精准消融；从 0 到 1，无竞品。担任产学研对接人、技术总负责人。</p>
-            <div class="heading-meta">负责人 · 2021.10–2026.8 · 无锡祥生医疗</div>
-          </div>
-        </div>
-        <div class="preview-stage">
-          <div class="cover-ph"><span class="ph-tag">PROJECT A</span><span class="ph-name">超声实时热成像 · 项目封面</span></div>
-        </div>
-        <div class="stage-caption">
-          <span>跨职能团队管理 · 临床合作 · 算法与软件方案</span>
-        </div>
-        <div class="project-summary">
-          <div>
-            <h3>从文献调研到原型落地的全流程</h3>
-            <p>与法国 LabTAU 实验室、美国 Rochester 大学、明尼苏达大学、复旦大学、南京大学、北京工业大学等团队技术合作；领导近 10 人跨职能团队（算法、软件、结构、硬件、知识产权），以禅道平台做全周期项目管理；与无锡市人民医院、上海六院超声科合作研发，熟悉 HIFU 治疗系统、DICOM 与 PACS。</p>
-          </div>
-          <ul>
-            <li>128 通道超声机上线阵 / 凸阵 / 双平面探头热成像模式</li>
-            <li>中央高温凝固区 ResNet 预测模型与滤波器设计</li>
-            <li>发明专利 6 项 · 实用新型 1 项 · 软著 2 项</li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- 面板 B -->
-      <section class="project-panel" id="panel-b" role="tabpanel" aria-labelledby="tab-b" tabindex="0" hidden>
-        <div class="project-heading">
-          <div>
-            <h2>高端彩超台式机开发</h2>
+            <h2>高端彩色超声系统</h2>
             <p>团队重新梳理前端模拟芯片、波束形成、图像后处理、定量超声、声输出测试等全栈环节，图像质量与性能对标大厂旗舰机型。</p>
             <div class="heading-meta">技术参与 · 2024.6–2026.8 · 无锡祥生医疗</div>
           </div>
         </div>
         <div class="preview-stage">
-          <div class="cover-ph"><span class="ph-tag">PROJECT B</span><span class="ph-name">高端彩超台式机 · 项目封面</span></div>
+          <img class="cover-img js-project-cover" data-project="a" tabindex="0" role="button" aria-label="查看项目1详情：高端彩色超声系统项目封面" src="images/prj1.png" alt="高端彩色超声系统项目封面">
         </div>
         <div class="stage-caption">
           <span>芯片验证 · 波束合成 · AI 后处理 · 定量超声</span>
@@ -391,17 +427,45 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
         </div>
       </section>
 
-      <!-- 面板 C -->
+      <!-- 面板 B：PDF 项目 2 · 热消融手术的超声智能热监控系统 -->
+      <section class="project-panel" id="panel-b" role="tabpanel" aria-labelledby="tab-b" tabindex="0" hidden>
+        <div class="project-heading">
+          <div>
+            <h2>热消融手术的超声智能热监控系统</h2>
+            <p>用于监控肿瘤消融手术的热分布与变性情况，实现精准消融；从 0 到 1，无竞品。担任产学研对接人、技术总负责人。</p>
+            <div class="heading-meta">负责人 · 2021.10–2026.8 · 无锡祥生医疗</div>
+          </div>
+        </div>
+        <div class="preview-stage">
+          <img class="cover-img js-project-cover" data-project="b" tabindex="0" role="button" aria-label="查看项目2详情：热消融手术的超声智能热监控系统项目封面" src="images/prj2.png" alt="热消融手术的超声智能热监控系统项目封面">
+        </div>
+        <div class="stage-caption">
+          <span>跨职能团队管理 · 临床合作 · 算法与软件方案</span>
+        </div>
+        <div class="project-summary">
+          <div>
+            <h3>从文献调研到原型落地的全流程</h3>
+            <p>与法国 LabTAU 实验室、美国 Rochester 大学、明尼苏达大学、复旦大学、南京大学、北京工业大学等团队技术合作；领导近 10 人跨职能团队（算法、软件、结构、硬件、知识产权），以禅道平台做全周期项目管理；与无锡市人民医院、上海六院超声科合作研发，熟悉 HIFU 治疗系统、DICOM 与 PACS。</p>
+          </div>
+          <ul>
+            <li>128 通道超声机上线阵 / 凸阵 / 双平面探头热成像模式</li>
+            <li>中央高温凝固区 ResNet 预测模型与滤波器设计</li>
+            <li>发明专利 6 项 · 实用新型 1 项 · 软著 2 项</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 面板 C：PDF 项目 3 · 超声脂肪肝定量成像组学解决方案 -->
       <section class="project-panel" id="panel-c" role="tabpanel" aria-labelledby="tab-c" tabindex="0" hidden>
         <div class="project-heading">
           <div>
-            <h2>超声声衰减成像</h2>
+            <h2>超声脂肪肝定量成像组学解决方案</h2>
             <p>开发脂肪肝定量检测新方法，从论文原型走到多平台产品级算法，在精度与性能之间取得平衡。</p>
             <div class="heading-meta">项目技术管理 · 2025.10–2026.1</div>
           </div>
         </div>
         <div class="preview-stage">
-          <div class="cover-ph"><span class="ph-tag">PROJECT C</span><span class="ph-name">声衰减成像 · 项目封面</span></div>
+          <img class="cover-img js-project-cover" data-project="c" tabindex="0" role="button" aria-label="查看项目3详情：超声脂肪肝定量成像组学解决方案项目封面" src="images/prj3.png" alt="超声脂肪肝定量成像组学解决方案项目封面">
         </div>
         <div class="stage-caption">
           <span>产学研协作 · 跨平台适配 · 竞品横评优化</span>
@@ -419,45 +483,17 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
         </div>
       </section>
 
-      <!-- 面板 D -->
+      <!-- 面板 D：PDF 项目 4 · 强旋转对流的定量可视化研究 -->
       <section class="project-panel" id="panel-d" role="tabpanel" aria-labelledby="tab-d" tabindex="0" hidden>
         <div class="project-heading">
           <div>
-            <h2>超声机器人乳腺活检系统</h2>
-            <p>机械臂在穿刺前后进行超声扫查，结合多模态医学图像配准与光声成像，精准定位穿刺病灶，实现远程精准操作。</p>
-            <div class="heading-meta">申报与技术参与 · 2023.10–2024.8</div>
-          </div>
-        </div>
-        <div class="preview-stage">
-          <div class="cover-ph"><span class="ph-tag">PROJECT D</span><span class="ph-name">机器人活检系统 · 项目封面</span></div>
-        </div>
-        <div class="stage-caption">
-          <span>图像配准 · 机械臂运动脚本 · 人才团队申报</span>
-        </div>
-        <div class="project-summary">
-          <div>
-            <h3>配准框架与运动路径验证</h3>
-            <p>完成基于 ITK-simp 配准库的术前术中图像配准算法框架；开发 UR 机械臂系统 3D 周期运动脚本（二次开发），完成手术运动路径算法验证；完成项目路演竞赛。</p>
-          </div>
-          <ul>
-            <li>获批无锡新吴区“飞凤人才”领军人才创新团队</li>
-            <li>团队资助金额 100 万</li>
-            <li>成果：完成原型机开发</li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- 面板 E -->
-      <section class="project-panel" id="panel-e" role="tabpanel" aria-labelledby="tab-e" tabindex="0" hidden>
-        <div class="project-heading">
-          <div>
-            <h2>强旋转对流的传热标度律研究和离心效应调控</h2>
+            <h2>强旋转对流的定量可视化研究</h2>
             <p>模拟海洋、大气特殊流动结构，从图像、传热等多角度寻找动力学规律。博士课题，担任负责人。</p>
             <div class="heading-meta">负责人 · 2014.6–2021.6 · 同济大学博士课题</div>
           </div>
         </div>
         <div class="preview-stage">
-          <div class="cover-ph"><span class="ph-tag">PROJECT E</span><span class="ph-name">强旋转对流实验 · 项目封面</span></div>
+          <img class="cover-img js-project-cover" data-project="d" tabindex="0" role="button" aria-label="查看项目4详情：强旋转对流的定量可视化研究项目封面" src="images/prj4.png" alt="强旋转对流的定量可视化研究项目封面">
         </div>
         <div class="stage-caption">
           <span>文献调研与方向遴选 · 实验设计与搭建 · 数据采集处理 · 物理建模</span>
@@ -474,6 +510,34 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
           </ul>
         </div>
       </section>
+
+      <!-- 面板 E：PDF 项目 5 · 高中物理智能实验测量计算平台 -->
+      <section class="project-panel" id="panel-e" role="tabpanel" aria-labelledby="tab-e" tabindex="0" hidden>
+        <div class="project-heading">
+          <div>
+            <h2>高中物理智能实验测量计算平台</h2>
+            <p>与无锡市第三高级中学物理组合作开展实验课辅助教学，探究空气阻力与速率的关系；由软件自动追踪、标定、计算并按物理定律拟合实验数据。</p>
+            <div class="heading-meta">技术负责人 · 2026.11–2026.12 · 无锡市第三高级中学物理组合作</div>
+          </div>
+        </div>
+        <div class="preview-stage">
+          <img class="cover-img js-project-cover" data-project="e" tabindex="0" role="button" aria-label="查看项目5详情：高中物理智能实验测量计算平台项目封面" src="images/prj5.png" alt="高中物理智能实验测量计算平台项目封面">
+        </div>
+        <div class="stage-caption">
+          <span>实验案例调研 · 视频追踪 · 尺寸标定 · 速度计算 · 模型拟合 · 浏览器授课</span>
+        </div>
+        <div class="project-summary">
+          <div>
+            <h3>从实验设计到可直接授课的网页软件</h3>
+            <p>负责实验案例调研与实验设计，以及数据分析软件的 UI 设计、追踪算法和交互功能开发；实现视频中下落气球的 NCC 模板匹配追踪、尺寸标定、速度计算与模型拟合，可直接在浏览器中授课使用。</p>
+          </div>
+          <ul>
+            <li>追踪下落气球轨迹，自动计算速度并按物理定律拟合</li>
+            <li>完成 HTML5 + CSS3 + JavaScript 网页软件，Canvas 2D 可视化，无需安装</li>
+            <li>成果：2026 年无锡市（直属）高中物理优质课展评一等奖；核心期刊论文 2 篇 review 中；GitHub 代码开源</li>
+          </ul>
+        </div>
+      </section>
     </div>
   </div>
 
@@ -484,19 +548,18 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
     </div>
 
     <div class="catalog-grid">
-      <article class="project-card" data-project data-category="teaching" data-search="高中物理 空气阻力 实验教学 数据分析 HTML 网页 NCC 模板匹配 追踪 标定 拟合">
-        <a href="#skills" aria-label="查看空气阻力实验平台">
-          <div class="cover"><div class="cover-ph"><span class="ph-tag">TEACHING TOOL</span><span class="ph-name">空气阻力实验平台</span></div></div>
+            <article class="project-card" data-project data-category="medical" data-search="超声 机器人 乳腺活检 图像配准 机械臂 光声成像 穿刺 飞凤人才">
+        <div class="project-card-static">
+          <div class="cover"><div class="cover-ph"><span class="ph-tag">ROBOTICS</span><span class="ph-name">超声机器人乳腺活检系统</span></div></div>
           <div class="card-info">
-            <div class="card-top">教学工具<span>/</span>2026.11–2026.12</div>
-            <h3>高中物理球形物体空气阻力实验数据分析平台</h3>
-            <span class="card-arrow" aria-hidden="true">↗</span>
-            <p>与无锡市第三高级中学物理组合作，辅助实验课教学，探究空气阻力与速率的关系；负责实验案例调研与实验设计。</p>
-            <p class="card-role">技术负责人 · UI 设计、追踪算法与交互开发</p>
-            <p class="card-maturity">完成 HTML 网页软件：视频中气球 NCC 模板匹配追踪、尺寸标定、速度计算与模型拟合，可直接在浏览器中授课使用。</p>
-            <div class="tags"><span class="tag">教学软件</span><span class="tag">视频追踪</span><span class="tag">交互开发</span></div>
+            <div class="card-top">申报与技术参与<span>/</span>2023.10–2024.8</div>
+            <h3>超声机器人乳腺活检系统</h3>
+            <p>机械臂在穿刺前后进行超声扫查，结合多模态医学图像配准与光声成像，精准定位穿刺病灶，实现远程精准操作。</p>
+            <p class="card-role">申报与技术参与 · 图像配准、机械臂运动脚本与人才团队申报</p>
+            <p class="card-maturity">完成基于 ITK-simp 的术前术中图像配准框架与 UR 机械臂 3D 周期运动脚本，完成手术运动路径算法验证；获批无锡新吴区“飞凤人才”领军人才创新团队，资助 100 万元。</p>
+            <div class="tags"><span class="tag">医学影像</span><span class="tag">图像配准</span><span class="tag">机器人</span></div>
           </div>
-        </a>
+        </div>
       </article>
     </div>
   </section>
@@ -705,11 +768,12 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
     <p>欢迎交流软件算法工程师 / 人工智能 / 计算机视觉 / 医疗影像等方向的岗位与合作机会。</p>
     <div class="closing-actions">
       <a href="mailto:751326570@qq.com?subject=岗位与合作交流">联系我 <span aria-hidden="true">↗</span></a>
+      <a class="pdf-download" href="portfolio.pdf" download="陆博士_作品集_求职精选版.pdf">下载PDF作品集 <span aria-hidden="true">↓</span></a>
       <button class="contact-copy" type="button" data-copy="751326570@qq.com" aria-label="复制邮箱">复制邮箱 <span class="copy-state">复制</span></button>
       <a class="friend-link" href="http://180.76.97.155:9011/" target="_blank" rel="noopener noreferrer"><span class="friend-label">友情链接</span>如云 AI 应用与数字体验 <span aria-hidden="true">↗</span></a>
     </div>
     <div class="closing-bottom">
-      <span>路好玩 · 医学影像与超声 AI 应用研发</span>
+      <span>陆博士 · 医学影像与超声 AI 应用研发</span>
       <span>751326570@qq.com</span>
     </div>
   </section>
@@ -820,6 +884,24 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<!-- ============ 项目专属详情弹层（内容来自作品集 PDF） ============ -->
+<div class="pm-overlay" id="projectModal" hidden role="dialog" aria-modal="true" aria-labelledby="pmTitle">
+  <div class="pm-backdrop" data-pm-close></div>
+  <div class="pm-dialog" role="document">
+    <button class="pm-close" data-pm-close aria-label="关闭项目详情" type="button">&times;</button>
+    <div class="pm-hero">
+      <div class="pm-cover-wrap"><img id="pmCover" class="pm-cover" alt=""></div>
+      <div class="pm-hero-text">
+        <div class="pm-kicker" id="pmKicker"></div>
+        <h2 id="pmTitle"></h2>
+      </div>
+    </div>
+    <div class="pm-body" id="pmBody"></div>
+    <div class="pm-foot">
+      <button class="pm-btn" data-pm-close type="button">返回项目列表</button>
+    </div>
+  </div>
+</div>
 <script>
 /* ============ 1. 简历 / 博客 视图切换 ============ */
 const viewBtns=[...document.querySelectorAll('[data-view]')];
@@ -887,6 +969,155 @@ document.querySelectorAll('[data-copy]').forEach(button=>button.addEventListener
   const state=button.querySelector('.copy-state');
   if(state&&copied){state.textContent='已复制 ✓';setTimeout(()=>state.textContent='复制',2800);}
 }));
+
+/* ============ 项目专属详情：数据来自作品集 PDF 对应项目页 ============ */
+const PROJECT_DETAILS = {
+  a:{n:1,title:"高端彩色超声系统",cover:"images/prj1.png",
+    lead:"高端彩超国产化，集成传统彩超的先进软硬件技术，体现研发团队综合实力。",
+    system:[],
+    contrib:[{items:[
+      "硬件验证：模拟前端芯片（AFE58JD48）的选型和验证，评估性能上限。",
+      "图像重建算法：RFBF 升级 IQBF，提帧数倍不降质。",
+      "图像后处理：自研 AI 模型替代康泰瑞影模型，降本保质。",
+      "出厂合规：自研探头表面温升国标测试自动化系统，出货提速。"
+    ]}],
+    stack:["MATLAB / Python / C++ 算法原型开发","USTB 仿真","C# 软件实时计算","U-Net 深度学习"],
+    results:["完成原型机。"]},
+  b:{n:2,title:"热消融手术的超声智能热监控系统",cover:"images/prj2.png",
+    lead:"新兴的定量超声影像模态，暂无商业化产品；面向肿瘤热消融手术的精准监测，测温精度约 5℃。",
+    system:[
+      "深度学习模型补全中央高温 / 针影区的温度图像；",
+      "声速热应变模型获得外围温度分布图像；",
+      "自研柔性臂系统结构件，兼顾术前导航与术中稳固。"
+    ],
+    contrib:[
+      {h:"技术",items:[
+        "搭建热成像实验室全套设备；",
+        "自研仿真 + 成像算法（温度重建 + 动态配准 + AI 修补）和结构件，累计申请发明专利 6 项、实用新型专利 1 项、软件著作权 2 项。"
+      ]},
+      {h:"管理",items:[
+        "领导近 10 人的研发团队；",
+        "项目获得 2024 年江苏省“双创人才”企业创新类，资助金额 100 万元；",
+        "对接合作多家三甲医院（无锡市人民医院、上海第六人民医院）；",
+        "对接合作海内外知名高校（美国罗彻斯特大学、南京大学、北京工业大学等）。"
+      ]}
+    ],
+    stack:["微波 / HIFU 设备","琼脂仿体 + 离体猪肝 + 活体动物实验","HITU / COMSOL 热场仿真","MATLAB / Python 算法原型、OpenCV","ResNet 深度学习","禅道软件开发管理"],
+    results:["完成原型样机 + 软件设计文档。"]},
+  c:{n:3,title:"超声脂肪肝定量成像组学解决方案",cover:"images/prj3.png",
+    lead:"新兴的定量超声影像模态，快速筛查脂肪肝疑似病例。",
+    system:[
+      "声衰减成像（ATI）；",
+      "剪切波弹性成像（SWE）；",
+      "背散射成像（BSI）与人工智能优化。"
+    ],
+    contrib:[
+      {h:"技术",items:[
+        "ATI 算法核心算法、FIR 滤波器和有效区域识别优化与偏差标定校准；竞品全面测量对比。",
+        "SWE 图像有效性指数（S-index）评估算法。",
+        "BSI 算法原型 + AI 融合优化。"
+      ]},
+      {h:"管理",items:[
+        "与新加坡南洋理工大学（NTU）团队建立联合研发机制，主导项目管理、技术转移与验证优化。"
+      ]}
+    ],
+    stack:["MATLAB / Python 算法原型","OpenCV","SVM 机器学习"],
+    results:["ATI 二类证注册。","SWE 三类证注册。","BSI 完成原型软件，待注册。"]},
+  d:{n:4,title:"强旋转对流的定量可视化研究",cover:"images/prj4.png",
+    lead:"实验室模拟海洋、大气和地核中的旋转热对流系统，从图像、传热等多角度研究动力学规律。",
+    system:[
+      "高精度温度阵列测量传热的标度率；",
+      "粒子成像测速（PIV）系统测量柱状漩涡及其布朗运动。"
+    ],
+    contrib:[
+      {h:"技术",items:[
+        "广泛文献调研评价与研究方向遴选；实验设计和搭建；数据采集和处理；物理建模。"
+      ]},
+      {h:"管理",items:[
+        "与荷兰特温特大学、荷兰埃因霍温理工大学、香港中文大学、美国纽约大学等海外高校的学者团队进行合作研究。"
+      ]}
+    ],
+    stack:["MATLAB 科学计算","Origin 科学绘图","SolidWorks / AutoCAD 零件设计","粒子测速成像系统","激光多普勒测速系统","Eurotherm 仪表 PID 温控算法","C / C++ 万用表数据自动采集软件","Python 高精度光学平移台控制系统","电子器件热焊接","德国 Fibro 数控机床操作和保养"],
+    results:["发表 SCI 期刊论文 4 篇（含 Nature 子刊和 Science 子刊）。","博士生国家奖学金。"]},
+  e:{n:5,title:"高中物理智能实验测量计算平台",cover:"images/prj5.png",
+    lead:"与无锡市第三高级中学物理组合作，进行实验课辅助教学，探究空气阻力与速率关系。",
+    system:[
+      "按物理定律拟合数据，AI 自动分析实验结果；",
+      "算法追踪视频中的下落气球轨迹，计算速度。"
+    ],
+    contrib:[
+      {items:[
+        "实验案例调研与实验设计。",
+        "数据分析软件的 UI 设计、追踪算法和交互功能开发。"
+      ]}
+    ],
+    stack:["Canvas 2D","HTML5 + CSS3 + JavaScript"],
+    results:["2026 年无锡市（直）属高中物理优质课展评活动一等奖。","核心期刊论文（课题 / GenAI）2 篇 review 中。","GitHub 代码开源。"]}
+};
+
+const pmOverlay = document.getElementById('projectModal');
+const pmBody = document.getElementById('pmBody');
+const pmCover = document.getElementById('pmCover');
+const pmTitle = document.getElementById('pmTitle');
+const pmKicker = document.getElementById('pmKicker');
+let pmLastFocus = null;
+
+function pmEsc(v){
+  return String(v).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+}
+function pmList(items, tag){
+  const t = tag === 'ul' ? 'ul' : 'ol';
+  return '<' + t + '>' + items.map(x => '<li>' + pmEsc(x) + '</li>').join('') + '</' + t + '>';
+}
+function renderProjectDetail(id){
+  const d = PROJECT_DETAILS[id];
+  if(!d) return;
+  pmCover.src = d.cover;
+  pmCover.alt = d.title + '封面';
+  pmTitle.textContent = d.title;
+  pmKicker.textContent = '精选项目 0' + d.n + ' / 05';
+  let html = '<table class="pm-table"><tbody>';
+  html += '<tr><th>产品价值</th><td><p>' + pmEsc(d.lead) + '</p>' +
+          (d.system && d.system.length ? '<ul class="pm-sub">' + d.system.map(x => '<li>' + pmEsc(x) + '</li>').join('') + '</ul>' : '') +
+          '</td></tr>';
+  let contribHtml = '';
+  d.contrib.forEach(b => {
+    if(b.h) contribHtml += '<div class="pm-sub-h">' + pmEsc(b.h) + '</div>';
+    contribHtml += pmList(b.items);
+  });
+  html += '<tr><th>我的贡献</th><td>' + contribHtml + '</td></tr>';
+  html += '<tr><th>技术栈</th><td><div class="pm-chips">' + d.stack.map(x => '<span class="pm-chip">' + pmEsc(x) + '</span>').join('') + '</div></td></tr>';
+  html += '<tr><th>成果</th><td>' + pmList(d.results) + '</td></tr>';
+  html += '</tbody></table>';
+  pmBody.innerHTML = html;
+}
+function openProjectDetail(id, trigger){
+  pmLastFocus = trigger || document.activeElement;
+  renderProjectDetail(id);
+  pmOverlay.hidden = false;
+  document.body.classList.add('pm-open');
+  const dlg = pmOverlay.querySelector('.pm-dialog');
+  if(dlg) dlg.scrollTop = 0;
+  const closeBtn = pmOverlay.querySelector('.pm-close');
+  if(closeBtn) closeBtn.focus();
+}
+function closeProjectDetail(){
+  pmOverlay.hidden = true;
+  document.body.classList.remove('pm-open');
+  if(pmLastFocus && typeof pmLastFocus.focus === 'function') pmLastFocus.focus();
+}
+document.addEventListener('click', e => {
+  const trig = e.target.closest && e.target.closest('.js-project-cover');
+  if(trig){ openProjectDetail(trig.dataset.project, trig); return; }
+  if(e.target.closest && e.target.closest('[data-pm-close]')) closeProjectDetail();
+});
+document.addEventListener('keydown', e => {
+  if(e.key === 'Escape' && !pmOverlay.hidden){ closeProjectDetail(); return; }
+  const trig = e.target.closest && e.target.closest('.js-project-cover');
+  if(trig && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); openProjectDetail(trig.dataset.project, trig); }
+});
+
 </script>
+
 </body>
 </html>
